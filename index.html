@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Trends Teller - Pro Ultimate Layout</title>
+    <title>Toped Trends Teller - Pro Ultimate Layout</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;900&family=JetBrains+Mono&display=swap');
 
@@ -44,7 +44,7 @@
             overflow: hidden; background-color: #020205; 
         }
 
-        /* ✨ DENSE TWINKLING STARS (3 Layers for more density) */
+        /* ✨ DENSE TWINKLING STARS */
         .stars-layer { position: absolute; inset: 0; background-repeat: repeat; z-index: 0; pointer-events: none; }
         .s1 { background-image: radial-gradient(2px 2px at 20px 30px, #fff, transparent), radial-gradient(1.5px 1.5px at 150px 160px, rgba(255,255,255,0.7), transparent), radial-gradient(2.5px 2.5px at 300px 180px, #fff, transparent); background-size: 200px 200px; filter: blur(1px); animation: twinkle 3s infinite alternate ease-in-out; }
         .s2 { background-image: radial-gradient(2.5px 2.5px at 80px 70px, rgba(255,255,255,0.8), transparent), radial-gradient(2px 2px at 250px 40px, rgba(255,255,255,0.6), transparent); background-size: 250px 250px; filter: blur(1.5px); animation: twinkle 4s infinite alternate-reverse ease-in-out; }
@@ -53,14 +53,14 @@
 
         /* 📐 LAYOUT STRUCTURE FOR MARGINS */
         #content-wrapper { position: absolute; inset: 0; display: flex; flex-direction: column; z-index: 10; }
-        .margin-top-spacer { height: 15%; flex-shrink: 0; } /* 15% Top Empty Space */
+        .margin-top-spacer { height: 15%; flex-shrink: 0; } 
         
         #active-stage-row { flex-grow: 1; display: flex; }
-        .margin-side-spacer { width: 10%; flex-shrink: 0; } /* 10% Side Empty Space */
+        .margin-side-spacer { width: 10%; flex-shrink: 0; } 
         
         #center-column { width: 80%; display: flex; flex-direction: column; position: relative; }
 
-        /* 🏆 NEW SCORE PILL (Slightly below top margin) */
+        /* 🏆 SCORE PILL */
         .score-pill-container {
             display: flex; justify-content: center;
             margin-top: 20px; margin-bottom: 10px;
@@ -92,9 +92,9 @@
         .avatar-container { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); width: 11vh; height: 11vh; border-radius: 50%; border: 4px solid #fff; background: #111; z-index: 25; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.8); }
         .avatar-container img { width: 100%; height: 100%; object-fit: cover; }
 
-        /* 🔢 DATA DOCK (Numbers below graph) */
+        /* 🔢 DATA DOCK (Numbers & Names) */
         #data-dock {
-            display: flex; flex-direction: column; gap: 5px;
+            display: flex; flex-direction: column; gap: 8px;
             padding-top: 15px;
         }
         .numbers-row { display: flex; justify-content: space-around; width: 100%; }
@@ -102,15 +102,24 @@
             font-size: clamp(35px, 5vh, 55px); 
             font-weight: 900; color: #fff;
             text-shadow: 0 5px 15px rgba(0,0,0,0.9);
-            transition: color 0.4s ease; text-align: center; width: 35%;
+            transition: color 0.4s ease; text-align: center; width: 45%;
         }
 
-        .pills-row { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-        .name-pill { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(5px); padding: 8px 10px; border-radius: 30px; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; text-align: center; width: 28%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        /* Adjusted Pills Row [एडजस्टेड पिल्स रो] */
+        .pills-row { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 10px; }
+        .name-pill { 
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(5px); 
+            padding: 10px 15px; border-radius: 30px; font-size: 14px; font-weight: bold; text-transform: uppercase; 
+            letter-spacing: 1px; text-align: center; 
+            width: 48%; /* Now gets almost half the screen [पूरी जगह] */
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
+        }
 
+        /* New Stats Row [नई स्टैट्स रो] */
+        .stats-row { display: flex; justify-content: center; width: 100%; margin-top: 5px; }
         .stats-pill {
             background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px);
-            padding: 8px 20px; border-radius: 50px; display: flex; align-items: center; gap: 10px; font-weight: 900;
+            padding: 8px 25px; border-radius: 50px; display: flex; align-items: center; gap: 10px; font-weight: 900;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
         #ui-format { font-size: 14px; color: #ccc; text-transform: uppercase; }
@@ -130,7 +139,7 @@
 <body>
 
     <div id="setup">
-        <h2 style="text-align:center; color:var(--gold); font-weight: 900;">TRENDS TELLER PRO LAYOUT</h2>
+        <h2 style="text-align:center; color:var(--gold); font-weight: 900;">TOPED TRENDS TELLER PRO</h2>
         <div class="input-group">
             <label>1. PLAYERS INFO</label>
             <input type="text" id="p1Name" placeholder="P1 Name">
@@ -204,12 +213,14 @@
                             </div>
                             <div class="pills-row">
                                 <div class="name-pill" id="n1">P1</div>
+                                <div class="name-pill" id="n2">P2</div>
+                            </div>
+                            <div class="stats-row">
                                 <div class="stats-pill">
                                     <span id="ui-format">FMT</span>
                                     <span class="divider">|</span>
                                     <span id="ui-stat">STAT</span>
                                 </div>
-                                <div class="name-pill" id="n2">P2</div>
                             </div>
                         </div>
                     </div>
